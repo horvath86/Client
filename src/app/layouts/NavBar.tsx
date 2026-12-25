@@ -4,9 +4,12 @@ import { NavLink } from "react-router";
 import MenuItemLink from "../shared/components/MenuItemLink";
 import { useStore } from "../../lib/hooks/useStore";
 import { Observer } from "mobx-react-lite";
+import { useAccount } from "../../lib/hooks/useAccount";
+import UserMenu from "./UserMenu";
 
 export default function NavBar() {
   const { uiStore } = useStore();
+  const { currentUser } = useAccount();
   return (
     <Box sx={{ flexGrow: 1 }}>
       <AppBar
@@ -27,13 +30,19 @@ export default function NavBar() {
             </MenuList>
             <MenuList sx={{ display: "flex" }}>
               <MenuItemLink to="/activities">Activities</MenuItemLink>
-              <MenuItemLink to="/createActivity">Create activity</MenuItemLink>
               <MenuItemLink to="/counter">Counter</MenuItemLink>
               <MenuItemLink to="/errors">Errors</MenuItemLink>
             </MenuList>
-            <MenuList>
-              <MenuItem>User menu</MenuItem>
-            </MenuList>
+            <Box sx={{ display: "flex", alignItems: "center" }}>
+              {currentUser ? (
+                <UserMenu />
+              ) : (
+                <MenuList>
+                  <MenuItemLink to="/login">Login</MenuItemLink>
+                  <MenuItemLink to="/register">Register</MenuItemLink>
+                </MenuList>
+              )}
+            </Box>
           </Toolbar>
         </Container>
         <Observer>
