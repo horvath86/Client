@@ -6,7 +6,7 @@ import { useState } from "react";
 import { Avatar, Box, ListItemIcon, ListItemText } from "@mui/material";
 import { useAccount } from "../../lib/hooks/useAccount";
 import { Link } from "react-router";
-import { Add, Logout } from "@mui/icons-material";
+import { Add, Logout, Person } from "@mui/icons-material";
 
 export default function UseMenu() {
   const { currentUser, logoutUser } = useAccount();
@@ -26,7 +26,7 @@ export default function UseMenu() {
     <>
       <Button color="inherit" size="large" sx={{ fontSize: "1.1rem" }} onClick={handleClick}>
         <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
-          <Avatar />
+          <Avatar src={currentUser?.imageUrl} alt="current user image" />
           {currentUser?.displayName}
         </Box>
       </Button>
@@ -40,9 +40,15 @@ export default function UseMenu() {
             "aria-labelledby": buttonId,
           },
         }}>
-        <MenuItem component={Link} to="/profile" onClick={handleClose}>
+        <MenuItem component={Link} to="/createActivity" onClick={handleClose}>
           <ListItemIcon>
             <Add />
+          </ListItemIcon>
+          <ListItemText>Create activity</ListItemText>
+        </MenuItem>
+        <MenuItem component={Link} to={`/profiles/${currentUser?.id}`} onClick={handleClose}>
+          <ListItemIcon>
+            <Person />
           </ListItemIcon>
           <ListItemText>My profile</ListItemText>
         </MenuItem>
@@ -56,7 +62,6 @@ export default function UseMenu() {
           </ListItemIcon>
           <ListItemText>Logout</ListItemText>
         </MenuItem>
-        <MenuItem onClick={handleClose}>Logout</MenuItem>
       </Menu>
     </>
   );
