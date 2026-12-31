@@ -1,5 +1,5 @@
 import { Group } from "@mui/icons-material";
-import { Box, AppBar, Toolbar, Typography, Container, MenuItem, MenuList, LinearProgress } from "@mui/material";
+import { Box, AppBar, Toolbar, Typography, Container, MenuItem, MenuList, CircularProgress } from "@mui/material";
 import { NavLink } from "react-router";
 import MenuItemLink from "../shared/components/MenuItemLink";
 import { useStore } from "../../lib/hooks/useStore";
@@ -13,19 +13,29 @@ export default function NavBar() {
   return (
     <Box sx={{ flexGrow: 1 }}>
       <AppBar
-        position="static"
+        position="fixed"
         sx={{
           backgroundImage: "linear-gradient(135deg, #182a73 0%, #218aae 69%, #20a7ac 89%)",
-          position: "relative",
         }}>
         <Container maxWidth="xl">
           <Toolbar sx={{ display: "flex", justifyContent: "space-between" }}>
             <MenuList>
               <MenuItem component={NavLink} to="/" sx={{ display: "flex", gap: 2 }}>
                 <Group fontSize="large" />
-                <Typography variant="h4" sx={{ fontWeight: "bold" }}>
+                <Typography variant="h4" sx={{ fontWeight: "bold", position: "relative" }}>
                   Reactivities
                 </Typography>
+                <Observer>
+                  {() =>
+                    uiStore.isLoading ? (
+                      <CircularProgress
+                        thickness={7}
+                        size={20}
+                        sx={{ color: "white", position: "absolute", top: "30%", left: "105%" }}
+                      />
+                    ) : null
+                  }
+                </Observer>
               </MenuItem>
             </MenuList>
             <MenuList sx={{ display: "flex" }}>
@@ -45,16 +55,6 @@ export default function NavBar() {
             </Box>
           </Toolbar>
         </Container>
-        <Observer>
-          {() =>
-            uiStore.isLoading ? (
-              <LinearProgress
-                color="secondary"
-                sx={{ position: "absolute", bottom: 0, left: 0, right: 0, height: 4 }}
-              />
-            ) : null
-          }
-        </Observer>
       </AppBar>
     </Box>
   );
