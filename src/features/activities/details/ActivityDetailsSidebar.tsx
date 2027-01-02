@@ -1,4 +1,15 @@
-import { Paper, Typography, List, ListItem, Chip, ListItemAvatar, Avatar, ListItemText, Grid } from "@mui/material";
+import {
+  Paper,
+  Typography,
+  List,
+  Chip,
+  ListItemAvatar,
+  Avatar,
+  ListItemText,
+  Grid,
+  ListItemButton,
+} from "@mui/material";
+import { Link } from "react-router";
 
 type Props = {
   activity: Activity;
@@ -22,7 +33,7 @@ export default function ActivityDetailsSidebar({ activity }: Props) {
           <Grid key={attendee.id} container sx={{ alignItems: "center" }}>
             <Grid size={8}>
               <List sx={{ display: "flex", flexDirection: "column" }}>
-                <ListItem>
+                <ListItemButton component={Link} to={`/profiles/${attendee.id}`}>
                   <ListItemAvatar>
                     <Avatar
                       variant="rounded"
@@ -39,7 +50,7 @@ export default function ActivityDetailsSidebar({ activity }: Props) {
                       </Typography>
                     )}
                   </ListItemText>
-                </ListItem>
+                </ListItemButton>
               </List>
             </Grid>
             <Grid size={4} sx={{ display: "flex", flexDirection: "column", alignItems: "flex-end", gap: 1 }}>
