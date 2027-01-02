@@ -1,7 +1,7 @@
 import { MapContainer, Popup, TileLayer, Marker } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import { Icon } from "leaflet";
-import { markerIconPng } from "leaflet/dist/images/marker-icon.png";
+import markerIconPng from "leaflet/dist/images/marker-icon.png";
 
 type Props = {
   position: [number, number];
